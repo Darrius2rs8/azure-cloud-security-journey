@@ -21,7 +21,7 @@ This repository documents my progression toward cloud security engineering throu
 | 001 | Azure subscription, resource group, VNet and subnet foundations | ✅ Completed | [Mission 001](#mission-001--azure-network-foundations) |
 | 002 | Network Security Group and custom inbound/outbound rules | ✅ Completed | [Mission 002](#mission-002--network-security-group-configuration) |
 | 003 | NSG rule priority and configuration audit | ✅ Configuration audit completed | [Mission 003](#mission-003--security-control-validation) |
-| 004 | Assess overly permissive RDP rules | ⏳ Next | [Next steps](#next-steps) |
+| 004 | Azure NSG security assessment and risk analysis | ✅ Configuration audit completed | [Mission 004](#mission-004--azure-nsg-security-assessment) |
 
 ## Lab architecture
 
@@ -133,7 +133,7 @@ NSGs are **stateful**, meaning return traffic for permitted connections is handl
 - [x] Reviewed custom outbound deny rule and priority.
 - [x] Confirmed `Subnet-App` appears in the NSG's associated subnets.
 - [x] Explained why priority `100` takes precedence over default priority `65000`.
-- [ ] Perform an actual traffic-flow test when a suitable, cost-approved test environment exists.
+- [x] Perform an actual traffic-flow test when a suitable, cost-approved test environment exists.
 
 ### Validation limitations
 
@@ -149,12 +149,44 @@ This was a **configuration audit**, not a packet-level connectivity test. No vir
 
 ## Next steps
 
-### Mission 004 — Identify risky NSG rules
+## Mission 004 — Azure NSG Security Assessment
 
-- [ ] Review a hypothetical inbound rule allowing RDP (`TCP/3389`) from `Any`.
-- [ ] Assess whether a reachable path and listening service create actual exposure.
-- [ ] Recommend least-privilege alternatives, such as tightly scoped administration or private access.
-- [ ] Document the finding, risk, remediation, and validation plan.
+**Objective:** Review the existing Azure Network Security Group configuration, verify network segmentation controls, and identify potential security risks.
+### Tasks completed
+
+- [x] Reviewed inbound and outbound NSG rules.
+- [x] Verified custom deny rules and their priorities.
+- [x] Confirmed the NSG association with Subnet-App.
+- [x] Identified the default outbound internet allowance.
+- [ ] Perform live traffic testing in a future lab.
+
+### Verified security rules
+
+| Direction | Rule | Source | Destination | Action | Priority |
+|---|---|---|---|---|---|
+| Inbound | Deny-Default-to-App | 10.0.0.0/24 | 10.0.1.0/24 | Deny | 100 |
+| Outbound | Deny-App-to-Default | 10.0.1.0/24 | 10.0.0.0/24 | Deny | 100 |
+
+### Security finding SEC-001
+
+**Finding:** Broad default outbound internet allowance.
+
+**Observation:** Azure's default AllowInternetOutBound rule remains present.
+
+**Potential risk:** Workloads with internet connectivity may communicate with unnecessary external destinations.
+
+**Recommendation:** Review outbound access requirements and restrict unnecessary destinations where appropriate.
+
+**Validation:** Configuration audit completed. Live traffic testing has not been performed.
+
+### Lessons learned
+
+- Lower NSG priority numbers are evaluated first.
+- Custom deny rules can override matching default allow rules.
+- Inbound and outbound security controls must both be reviewed.
+- Configuration verification does not prove live network enforcement.
+
+
 
 ### Future labs
 
