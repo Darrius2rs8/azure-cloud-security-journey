@@ -22,6 +22,7 @@ This repository documents my progression toward cloud security engineering throu
 | 002 | Network Security Group and custom inbound/outbound rules | ✅ Completed | [Mission 002](#mission-002--network-security-group-configuration) |
 | 003 | NSG rule priority and configuration audit | ✅ Configuration audit completed | [Mission 003](#mission-003--security-control-validation) |
 | 004 | Azure NSG security assessment and risk analysis | ✅ Configuration audit completed | [Mission 004](#mission-004--azure-nsg-security-assessment) |
+| 005 | Azure RBAC and least privilege | ✅ Completed | [Mission 005](#mission-005--azure-rbac-and-least-privilege) |
 
 ## Lab architecture
 
@@ -187,10 +188,73 @@ This was a **configuration audit**, not a packet-level connectivity test. No vir
 - Configuration verification does not prove live network enforcement.
 
 
+## Mission 005 — Azure RBAC and Least Privilege
+
+**Objective:** Implement and validate role-based access control using the principle of least privilege.
+
+### Lab environment
+
+- Microsoft Entra ID
+- Azure Resource Manager
+- Resource group: RG-CloudSecurity-Lab
+- Test identity: Lab Security Analyst
+- Assigned role: Reader
+- Scope: Resource group
+
+### Tasks completed
+
+- [x] Created a Microsoft Entra ID test user.
+- [x] Reviewed access before assigning permissions.
+- [x] Assigned the Reader role at resource group scope.
+- [x] Verified access to Azure resources.
+- [x] Attempted to modify an NSG security rule.
+- [x] Confirmed unauthorized modification was denied.
+- [x] Removed the Reader role assignment.
+- [x] Observed HTTP 403 after access revocation.
+
+### Access validation results
+
+| Test | Expected result | Observed result |
+|---|---|---|
+| View resources as Reader | Allowed | Passed |
+| Modify NSG as Reader | Denied | Passed |
+| Access resources after role removal | Denied | HTTP 403 |
+
+### Security rationale
+
+The Reader role provides visibility into Azure resource configurations without granting modification permissions.
+
+Assigning permissions at the resource group scope limits unnecessary access across the subscription.
+
+Removing role assignments supports secure employee offboarding and access lifecycle management.
+
+
+### Evidence
+
+![RBAC lab evidence 1](screenshots/mission-005/.screenshots/mission-005/Screenshot%202026-11-30%20190502.png)
+
+![RBAC lab evidence 2](screenshots/mission-005/.screenshots/mission-005/Screenshot%202026-11-30%20191129.png)
+
+![RBAC lab evidence 3](screenshots/mission-005/.screenshots/mission-005/Screenshot%202026-11-30%20192027.png)
+
+![RBAC lab evidence 4](screenshots/mission-005/.screenshots/mission-005/Screenshot%202026-11-30%20192331.png)
+
+### Lessons learned
+
+- Authentication does not guarantee authorization.
+- Azure RBAC permissions are determined by role and scope.
+- Reader permissions do not authorize resource modifications.
+- Access revocation should be validated after removing permissions.
+- Least privilege reduces unauthorized changes and limits potential damage.
+
+### Skills demonstrated
+
+Azure RBAC, Microsoft Entra ID, IAM, least privilege, access validation, permission inheritance, access revocation, and security documentation.
+
 
 ### Future labs
 
-- [ ] Azure RBAC and least privilege
+- [x] Azure RBAC and least privilege
 - [ ] Microsoft Entra ID, MFA, and Conditional Access
 - [ ] Azure Policy and governance
 - [ ] Defender for Cloud security posture
